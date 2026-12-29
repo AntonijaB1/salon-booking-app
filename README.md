@@ -26,7 +26,7 @@ U fazi planiranja.
 React, Tailwind CSS, Node.js, Express, PostgreSQL
 
 ## Dizajn
-Uskoro
+https://www.figma.com/design/BVidDlCNDMlZQwsh25mGjG/Salon-Booking-App?node-id=0-1&t=n1ozm9A2udAW4jAi-1
 
 ## Pokretanje projekta
 Uskoro
