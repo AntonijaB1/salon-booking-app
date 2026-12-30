@@ -18,4 +18,11 @@ app.get('/api/services', async (req, res) => {
   res.json(result.rows);
 });
 
+app.get('/api/working-hours', async (req, res) => {
+  const result = await db.query(
+    'select day_of_week, opens_at, closes_at, is_closed from working_hours order by day_of_week'
+  );
+  res.json(result.rows);
+});
+
 app.listen(3000, () => console.log('Server radi na http://localhost:3000'));
