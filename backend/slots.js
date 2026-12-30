@@ -16,4 +16,11 @@ function freeSlots(opens, closes, duration, taken) {
 // pretvara 570 u "9:30"
 const toTime = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 
-module.exports = { freeSlots, toTime };
+// vraća dan u tjednu: 1 = ponedjeljak, 7 = nedjelja
+function dayOfWeek(date) {
+  const day = new Date(date + 'T00:00:00Z').getUTCDay();
+  return day || 7;
+}
+
+module.exports = { freeSlots, toTime, dayOfWeek };
+
