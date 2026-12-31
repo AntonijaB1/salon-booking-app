@@ -37,4 +37,25 @@ module.exports = (app, db) => {
     );
     res.json(r.rows);
   });
+    app.patch('/api/admin/appointments/:id', auth, async (req, res) => {
+    const { status } = req.body || {};
+    if (!/^\d+$/.test(req.params.id) || !['confirmed', 'rejected'].includes(status)) {
+      return res.status(400).json({ error: 'Neispravan zahtjev' });
+    }
+
+    try {
+      const r = await db.query(
+        `update appointments set status = $1
+         where id = $2 and status = 'pending' returning id, status`,
+        [status, req.params.id]
+      );
+      if (!r.rows[0]) return res.status(404).json({ error: 'Nema takvog zahtjeva na čekanju' });
+      res.json(r.rows[0]);
+    } catch (err) {
+      if (err.code === '23P01') { // baza: preklapanje termina
+        return res.status(409).json({ error: 'Termin je već zauzet' });
+      }
+      throw err;
+    }
+  });
 };
