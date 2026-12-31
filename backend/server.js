@@ -97,4 +97,6 @@ app.post('/api/appointments', async (req, res) => {
   res.status(201).json({ message: 'Zahtjev je poslan i čeka potvrdu' });
 });
 
+require('./admin')(app, db);
+
 app.listen(3000, () => console.log('Server radi na http://localhost:3000'));
