@@ -16,7 +16,7 @@ create table appointments (
   id int generated always as identity primary key,
   service_id int not null references services(id),
   client_name varchar(100) not null,
-  client_phone varchar(30) not null,
+  client_email varchar(255) not null,
   note text,
   starts_at timestamptz not null,
   ends_at timestamptz not null,
